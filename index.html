@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadhana Kumari — Talent Acquisition Specialist</title>
+    <meta name="description" content="Sadhana Kumari — HR Professional specializing in Talent Acquisition, End-to-End IT Recruitment, and Strategic Hiring Solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --primary: #1a2744;
+            --primary-light: #2d4a7a;
+            --accent: #c9943e;
+            --accent-light: #e6c97a;
+            --accent-glow: rgba(201, 148, 62, 0.15);
+            --bg: #f7f8fa;
+            --bg-white: #ffffff;
+            --text: #2c3e50;
+            --text-light: #6b7c93;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 4px 24px rgba(26, 39, 68, 0.08);
+            --shadow-lg: 0 12px 48px rgba(26, 39, 68, 0.12);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .navbar.scrolled { box-shadow: var(--shadow); }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 24px; height: 72px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--primary);
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem; font-weight: 500;
+            color: var(--text-light);
+            position: relative; padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 2px; background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .nav-toggle span {
+            display: block; width: 24px; height: 2px;
+            background: var(--primary); margin: 6px 0;
+            transition: var(--transition);
+        }
+        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translateY(8px); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
+
+        /* ========== SECTION COMMON ========== */
+        .section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .section-line {
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #0f1a2e 50%, var(--primary-light) 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(201,148,62,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; bottom: -30%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(201,148,62,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 24px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+            position: relative; z-index: 1;
+            width: 100%;
+        }
+        .hero-content { animation: fadeInUp 1s ease-out; }
+        .hero-greeting {
+            font-size: 1rem; font-weight: 500;
+            color: var(--accent-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-size: 1.25rem; font-weight: 400;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .hero-title strong { color: var(--accent-light); font-weight: 600; }
+        .hero-summary {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 500px;
+        }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; border: none;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #d4a84c);
+            color: var(--primary);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,148,62,0.3); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.25);
+            color: #ffffff;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-light);
+            color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        .hero-social {
+            display: flex; gap: 16px;
+            margin-top: 40px;
+        }
+        .hero-social a {
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.6);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .hero-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        .hero-image-wrap {
+            display: flex; justify-content: center;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .hero-image {
+            width: 380px; height: 380px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 4px solid rgba(201,148,62,0.3);
+            box-shadow: 0 0 80px rgba(201,148,62,0.15);
+        }
+        .hero-image-placeholder {
+            width: 380px; height: 380px;
+            border-radius: 50%;
+            border: 4px solid rgba(201,148,62,0.3);
+            box-shadow: 0 0 80px rgba(201,148,62,0.15);
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem; font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-bg { background: var(--bg-white); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 64px; align-items: center;
+        }
+        .about-stats {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 24px; margin-top: 40px;
+        }
+        .stat-card {
+            background: var(--bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem; font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .about-text { color: var(--text-light); line-height: 1.9; }
+        .about-text p { margin-bottom: 16px; }
+        .about-highlights {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            margin-top: 24px;
+        }
+        .highlight-tag {
+            padding: 8px 16px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(201,148,62,0.2);
+            border-radius: 50px;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ========== SERVICES ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--bg-white);
+            padding: 36px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            opacity: 0; transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            width: 56px; height: 56px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent-glow);
+            border-radius: 14px;
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ========== EXPERIENCE ========== */
+        .exp-bg { background: var(--bg-white); }
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--border));
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 48px;
+            padding-bottom: 48px;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute;
+            left: -7px; top: 4px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg-white);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .timeline-item.current .timeline-dot {
+            background: var(--accent);
+            box-shadow: 0 0 0 6px var(--accent-glow);
+            animation: pulse 2s infinite;
+        }
+        .timeline-date {
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .timeline-card {
+            background: var(--bg);
+            padding: 28px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .timeline-company {
+            font-size: 1.2rem; font-weight: 700;
+            color: var(--primary);
+        }
+        .timeline-role {
+            font-size: 0.95rem; font-weight: 500;
+            color: var(--accent);
+            margin: 4px 0 8px;
+        }
+        .timeline-location {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .timeline-location i { margin-right: 4px; }
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .timeline-desc li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+        .timeline-desc li::before {
+            content: '▸'; position: absolute; left: 0;
+            color: var(--accent); font-weight: 700;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        .skill-category h3 {
+            font-size: 1.1rem; font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .skill-category h3 i { color: var(--accent); font-size: 1rem; }
+        .skill-bar-wrap { margin-bottom: 20px; }
+        .skill-bar-header {
+            display: flex; justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .skill-bar-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+        .skill-bar-pct { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+        .skill-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .skill-tags {
+            display: flex; flex-wrap: wrap; gap: 10px;
+        }
+        .skill-tag {
+            padding: 8px 18px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.82rem; font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .skill-tag:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        /* ========== EDUCATION ========== */
+        .edu-bg { background: var(--bg-white); }
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .edu-card {
+            background: var(--bg);
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            position: relative;
+            transition: var(--transition);
+        }
+        .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .edu-icon {
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+        .edu-degree {
+            font-size: 1.1rem; font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .edu-school {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        .edu-meta {
+            display: flex; gap: 16px;
+            font-size: 0.8rem; color: var(--text-muted);
+        }
+        .edu-meta i { margin-right: 4px; color: var(--accent); }
+
+        /* ========== DOMAINS ========== */
+        .domains-section {
+            text-align: center;
+        }
+        .domains-grid {
+            display: flex; justify-content: center; flex-wrap: wrap;
+            gap: 16px; margin-bottom: 48px;
+        }
+        .domain-badge {
+            padding: 14px 28px;
+            background: var(--bg-white);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem; font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        .domain-badge:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            transform: translateY(-3px);
+        }
+        .domain-badge i { margin-right: 8px; color: var(--accent); }
+        .roles-title {
+            font-size: 1.1rem; font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .roles-cloud {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+            max-width: 900px; margin: 0 auto;
+        }
+        .role-chip {
+            padding: 6px 16px;
+            background: var(--bg);
+            border-radius: 50px;
+            font-size: 0.78rem; font-weight: 500;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .role-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ========== CONTACT ========== */
+        .contact-bg { background: var(--bg-white); }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 64px; align-items: start;
+        }
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem; font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .contact-info > p {
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+        .contact-item {
+            display: flex; align-items: flex-start; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .contact-item-icon {
+            width: 48px; height: 48px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .contact-item-label {
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contact-item-value {
+            font-size: 1rem; font-weight: 500;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+        .contact-item-value a:hover { color: var(--accent); }
+        .contact-form {
+            background: var(--bg);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--bg-white);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem; font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 40px 24px;
+        }
+        .footer-social {
+            display: flex; justify-content: center; gap: 16px;
+            margin-bottom: 20px;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.5);
+            transition: var(--transition);
+        }
+        .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+        .footer p { font-size: 0.85rem; }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 6px var(--accent-glow); }
+            50% { box-shadow: 0 0 0 12px rgba(201,148,62,0.08); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            opacity: 0; visibility: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            z-index: 999;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--accent); transform: translateY(-3px); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-name { font-size: 2.8rem; }
+            .hero-container { gap: 40px; }
+            .hero-image, .hero-image-placeholder { width: 300px; height: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 72px; left: 0; right: 0;
+                background: rgba(255,255,255,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-toggle { display: block; }
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content { order: 2; }
+            .hero-image-wrap { order: 1; }
+            .hero-image, .hero-image-placeholder { width: 250px; height: 250px; }
+            .hero-image-placeholder { font-size: 3.5rem; }
+            .hero-name { font-size: 2.2rem; }
+            .hero-summary { margin: 0 auto 36px; }
+            .hero-actions { justify-content: center; }
+            .hero-social { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .skills-container { grid-template-columns: 1fr; }
+            .edu-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name { font-size: 1.8rem; }
+            .hero-image, .hero-image-placeholder { width: 200px; height: 200px; }
+            .hero-image-placeholder { font-size: 2.5rem; }
+            .about-stats { grid-template-columns: 1fr; }
+            .btn { padding: 12px 24px; font-size: 0.85rem; }
+            .section { padding: 70px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">S<span>.</span>Kumari</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Sadhana Kumari</h1>
+                <p class="hero-title">
+                    <strong>Talent Acquisition Specialist</strong> | IT Recruiter<br>
+                    Scaling Teams for Product &amp; Technology Companies
+                </p>
+                <p class="hero-summary">
+                    Dedicated, results-oriented Technical Recruiter specializing in end-to-end IT recruitment,
+                    strategic talent sourcing, and building high-performance teams across global organizations.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
+                    </a>
+                    <a href="#services" class="btn btn-outline">
+                        <i class="fas fa-briefcase"></i> My Services
+                    </a>
+                </div>
+                <div class="hero-social">
+                    <a href="https://www.linkedin.com/in/sadhana-kumari-0732081b8" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:krisadhana10@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+919650126389" aria-label="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <!-- Replace src with your actual photo: assets/photo.jpg -->
+                <img src="assets/photo.jpg"
+                     alt="Sadhana Kumari"
+                     class="hero-image"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <div class="hero-image-placeholder" style="display:none;">SK</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about-bg" id="about">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Who I Am</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="animate-on-scroll">
+                    <div class="about-text">
+                        <p>
+                            I'm a dedicated and results-oriented <strong>Technical Recruiter</strong> with a strong
+                            foundation in HR management from Amity Business School. I specialize in end-to-end
+                            recruitment for the IT industry, ensuring the best talent acquisition for key clients
+                            across Finance, IT, Retail, and Automotive domains.
+                        </p>
+                        <p>
+                            With hands-on experience working in global organizations like <strong>GlobalLogic</strong>,
+                            I partner with hiring managers to understand their unique needs and deliver high-quality
+                            candidates. I leverage cutting-edge tools such as <strong>Workday HCM</strong>,
+                            <strong>Application Tracking Systems</strong>, LinkedIn, and Naukri to identify top
+                            talent and optimize recruitment workflows.
+                        </p>
+                        <p>
+                            I pride myself on ensuring a positive candidate experience and believe in building
+                            long-term professional relationships. My ability to adapt and thrive in fast-paced
+                            environments has allowed me to consistently meet hiring targets, while actively
+                            promoting <strong>diversity, equity, and inclusion</strong> in every hiring process.
+                        </p>
+                    </div>
+                    <div class="about-highlights">
+                        <span class="highlight-tag">IT Recruitment</span>
+                        <span class="highlight-tag">Workday HCM</span>
+                        <span class="highlight-tag">ATS Expert</span>
+                        <span class="highlight-tag">Diversity Hiring</span>
+                        <span class="highlight-tag">Stakeholder Management</span>
+                    </div>
+                </div>
+                <div class="animate-on-scroll">
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-label">Years in Talent Acquisition</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4+</div>
+                            <div class="stat-label">Industry Domains</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Role Types Recruited</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">E2E</div>
+                            <div class="stat-label">Recruitment Lifecycle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">What I Offer</span>
+                <h2 class="section-title">Talent Acquisition Services</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="services-grid">
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-arrows-spin"></i></div>
+                    <h3>End-to-End Recruitment</h3>
+                    <p>Complete recruitment lifecycle management — from requirement gathering, job posting,
+                       sourcing, screening, interview coordination, to offer rollout and closure. Seamless
+                       hiring experience from Day 1.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>Talent Sourcing &amp; Pipeline Building</h3>
+                    <p>Strategic sourcing via LinkedIn, Naukri, job boards, employee referrals, and passive
+                       candidate engagement. Building robust talent pipelines for current and future hiring
+                       needs across all levels.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>Technical Screening &amp; Assessment</h3>
+                    <p>In-depth resume screening, preliminary technical assessments, and behavioral interviews
+                       to ensure candidates align with role requirements and team culture before reaching
+                       hiring managers.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-file-pen"></i></div>
+                    <h3>Job Description Development</h3>
+                    <p>Crafting compelling, accurate job descriptions aligned with organizational objectives,
+                       market standards, and SEO best practices to attract the right talent pool on every platform.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-building-flag"></i></div>
+                    <h3>Employer Branding</h3>
+                    <p>Strengthening your employer brand through compelling job postings, positive candidate
+                       experiences, and strategic social media presence that attracts top-tier talent to your
+                       organization.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-users-rectangle"></i></div>
+                    <h3>Campus &amp; Bulk Hiring</h3>
+                    <p>Planning and executing campus recruitment drives, walk-in interviews, and volume hiring
+                       campaigns with efficient candidate management and rapid turnaround times.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Offer Management &amp; Negotiation</h3>
+                    <p>Preparing, presenting, and negotiating offers in accordance with company compensation
+                       and benefits guidelines, ensuring competitive packages that secure top candidates.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-people-arrows"></i></div>
+                    <h3>Stakeholder Management</h3>
+                    <p>Partnering with hiring managers, business leaders, and cross-functional teams to
+                       understand evolving talent needs, align recruitment strategies, and deliver on hiring goals.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Onboarding Coordination</h3>
+                    <p>Facilitating smooth transitions from offer acceptance to Day 1, coordinating with HR ops,
+                       IT, and hiring teams to ensure new hires are set up for success from the start.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-scale-balanced"></i></div>
+                    <h3>Diversity, Equity &amp; Inclusion Hiring</h3>
+                    <p>Building diverse talent pipelines, implementing inclusive sourcing strategies, and
+                       leveraging data-driven approaches to meet organizational DEI goals across all levels.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>ATS &amp; Recruitment Analytics</h3>
+                    <p>Managing Applicant Tracking Systems (Workday HCM) and recruitment dashboards — tracking
+                       key metrics like time-to-hire, source effectiveness, and pipeline health for data-driven decisions.</p>
+                </div>
+
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-building-user"></i></div>
+                    <h3>Vendor &amp; Agency Management</h3>
+                    <p>Coordinating with external recruitment agencies and staffing vendors, negotiating terms,
+                       monitoring performance, and ensuring quality and compliance in outsourced hiring.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="exp-bg" id="experience">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Career Journey</span>
+                <h2 class="section-title">Professional Experience</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+
+                <div class="timeline-item current animate-on-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">December 2023 — Present</div>
+                    <div class="timeline-card">
+                        <div class="timeline-company">GlobalLogic India</div>
+                        <div class="timeline-role">Associate, People Development</div>
+                        <div class="timeline-location"><i class="fas fa-location-dot"></i> Noida, Uttar Pradesh, India</div>
+                        <ul class="timeline-desc">
+                            <li>Sourced and screened qualified IT candidates, managing seamless end-to-end recruitment processes</li>
+                            <li>Prepared, presented, and negotiated job offers in accordance with company compensation and benefits guidelines</li>
+                            <li>Managed and actively participated in Talent Acquisition projects of varying complexity and priority</li>
+                            <li>Developed talent by leveraging recruiting processes, partnering with key business and staffing stakeholders to build solutions for diversity, equity, and inclusion goals</li>
+                            <li>Performed timely interview follow-ups and maintained positive candidate relationships</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">February 2023 — November 2023</div>
+                    <div class="timeline-card">
+                        <div class="timeline-company">Talent Toppers</div>
+                        <div class="timeline-role">Associate Recruiter</div>
+                        <div class="timeline-location"><i class="fas fa-location-dot"></i> Noida, India</div>
+                        <ul class="timeline-desc">
+                            <li>Meticulously aligned job descriptions with company objectives through in-depth analysis</li>
+                            <li>Created job requisitions and posted on multiple job portals and internal platforms</li>
+                            <li>Delivered successful hires contributing to organizational growth in the technology industry</li>
+                            <li>Maintained a positive candidate experience, fostering a favourable reputation among potential talent</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">June 2022 — December 2022</div>
+                    <div class="timeline-card">
+                        <div class="timeline-company">GlobalLogic India</div>
+                        <div class="timeline-role">HR Management Trainee</div>
+                        <div class="timeline-location"><i class="fas fa-location-dot"></i> Noida, Uttar Pradesh, India</div>
+                        <ul class="timeline-desc">
+                            <li>Sourced, recruited, and hired IT professionals for an EU-based Automotive client with GlobalLogic Sweden</li>
+                            <li>Developed job descriptions aligned with organizational goals and performed comprehensive job analysis</li>
+                            <li>Leveraged ATS, LinkedIn, and Naukri for talent identification</li>
+                            <li>Worked with internal TA teams to understand requirements across different levels of hiring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">July 2021 — August 2021</div>
+                    <div class="timeline-card">
+                        <div class="timeline-company">JBM Environment Management Pvt. Ltd.</div>
+                        <div class="timeline-role">HR Coordinator (Internship)</div>
+                        <div class="timeline-location"><i class="fas fa-location-dot"></i> Sonipat, Haryana, India</div>
+                        <ul class="timeline-desc">
+                            <li>Managed daily Recruitment Process and facilitated smooth communication between candidates and the company</li>
+                            <li>Gained hands-on experience in follow-up management and recruitment coordination</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">May 2021 — June 2021</div>
+                    <div class="timeline-card">
+                        <div class="timeline-company">Growth Arrow Company</div>
+                        <div class="timeline-role">HR Coordinator (Internship)</div>
+                        <div class="timeline-location"><i class="fas fa-location-dot"></i> Bengaluru, Karnataka, India</div>
+                        <ul class="timeline-desc">
+                            <li>Excelled in onboarding students for the role of Equity Research Analyst from multiple colleges</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Competencies</span>
+                <h2 class="section-title">Skills &amp; Expertise</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category animate-on-scroll">
+                    <h3><i class="fas fa-chart-bar"></i> Core Recruitment Skills</h3>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">End-to-End Recruitment</span>
+                            <span class="skill-bar-pct">95%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Talent Sourcing (LinkedIn, Naukri)</span>
+                            <span class="skill-bar-pct">92%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Screening &amp; Selection</span>
+                            <span class="skill-bar-pct">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Job Description Development</span>
+                            <span class="skill-bar-pct">88%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Offer Negotiation</span>
+                            <span class="skill-bar-pct">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Vendor Management</span>
+                            <span class="skill-bar-pct">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category animate-on-scroll">
+                    <h3><i class="fas fa-laptop-code"></i> Tools &amp; Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Workday HCM</span>
+                        <span class="skill-tag">ATS (Applicant Tracking Systems)</span>
+                        <span class="skill-tag">LinkedIn Recruiter</span>
+                        <span class="skill-tag">Naukri RMS</span>
+                        <span class="skill-tag">Google Workspace</span>
+                        <span class="skill-tag">Microsoft Excel</span>
+                        <span class="skill-tag">Microsoft Word</span>
+                        <span class="skill-tag">Microsoft Outlook</span>
+                        <span class="skill-tag">SharePoint</span>
+                        <span class="skill-tag">MS Office Suite</span>
+                    </div>
+                    <h3 style="margin-top: 32px;"><i class="fas fa-lightbulb"></i> Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Excellent Communication</span>
+                        <span class="skill-tag">Stakeholder Management</span>
+                        <span class="skill-tag">Analytical Skills</span>
+                        <span class="skill-tag">Organization</span>
+                        <span class="skill-tag">Relationship Building</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Team Collaboration</span>
+                        <span class="skill-tag">Time Management</span>
+                        <span class="skill-tag">Attention to Detail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section class="edu-bg" id="education">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Academic Background</span>
+                <h2 class="section-title">Education</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="edu-grid">
+                <div class="edu-card animate-on-scroll">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="edu-degree">MBA — Consultancy Management</div>
+                    <div class="edu-school">Amity Business School, Noida</div>
+                    <div class="edu-meta">
+                        <span><i class="fas fa-calendar"></i> 2020 — 2022</span>
+                        <span><i class="fas fa-star"></i> 8.17 CGPA</span>
+                    </div>
+                </div>
+                <div class="edu-card animate-on-scroll">
+                    <div class="edu-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="edu-degree">B.Tech</div>
+                    <div class="edu-school">ITS Engineering College, Greater Noida<br><small style="color:var(--text-muted);">Dr. APJ Abdul Kalam Technical University</small></div>
+                    <div class="edu-meta">
+                        <span><i class="fas fa-calendar"></i> 2016 — 2020</span>
+                        <span><i class="fas fa-star"></i> 74.04%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DOMAINS & ROLES ========== -->
+    <section id="domains">
+        <div class="section domains-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Recruitment Expertise</span>
+                <h2 class="section-title">Industries &amp; Roles</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="domains-grid animate-on-scroll">
+                <div class="domain-badge"><i class="fas fa-microchip"></i> Information Technology</div>
+                <div class="domain-badge"><i class="fas fa-coins"></i> Finance &amp; Banking</div>
+                <div class="domain-badge"><i class="fas fa-cart-shopping"></i> Retail</div>
+                <div class="domain-badge"><i class="fas fa-car"></i> Automotive</div>
+            </div>
+            <div class="roles-title animate-on-scroll">Roles Successfully Recruited</div>
+            <div class="roles-cloud animate-on-scroll">
+                <span class="role-chip">Full Stack Developer</span>
+                <span class="role-chip">Java Full Stack Developer</span>
+                <span class="role-chip">.NET Developer</span>
+                <span class="role-chip">Python Developer</span>
+                <span class="role-chip">Node.js Developer</span>
+                <span class="role-chip">Backend Developer</span>
+                <span class="role-chip">C Developer</span>
+                <span class="role-chip">AWS Cloud Engineer</span>
+                <span class="role-chip">DevOps Engineer</span>
+                <span class="role-chip">Big Data Engineer</span>
+                <span class="role-chip">Hadoop Developer</span>
+                <span class="role-chip">Data Analytics</span>
+                <span class="role-chip">QA Automation</span>
+                <span class="role-chip">Business Analyst</span>
+                <span class="role-chip">Technical Architect</span>
+                <span class="role-chip">Product Owner</span>
+                <span class="role-chip">ServiceNow Developer</span>
+                <span class="role-chip">UiPath/RPA Developer</span>
+                <span class="role-chip">Workday Consultant</span>
+                <span class="role-chip">Oracle Fusion Cloud</span>
+                <span class="role-chip">Oracle ERP Consultant</span>
+                <span class="role-chip">Credit Risk Analyst</span>
+                <span class="role-chip">Autosar Engineer</span>
+                <span class="role-chip">Embedded C++ Developer</span>
+                <span class="role-chip">BSW Configuration Engineer</span>
+                <span class="role-chip">HIL Testing</span>
+                <span class="role-chip">CAPL Test Engineer</span>
+                <span class="role-chip">System Validation Engineer</span>
+                <span class="role-chip">Software Validation Engineer</span>
+                <span class="role-chip">MBD Developer</span>
+                <span class="role-chip">Account Receivable/Payable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact-bg" id="contact">
+        <div class="section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h3>Let's Connect</h3>
+                    <p>
+                        Whether you're looking for a dedicated Talent Acquisition partner, need help scaling your
+                        engineering team, or want to discuss recruitment strategies — I'd love to hear from you.
+                    </p>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value">
+                                <a href="mailto:krisadhana10@gmail.com">krisadhana10@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="contact-item-label">Phone</div>
+                            <div class="contact-item-value">
+                                <a href="tel:+919650126389">+91 96501 26389</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div>
+                            <div class="contact-item-label">LinkedIn</div>
+                            <div class="contact-item-value">
+                                <a href="https://www.linkedin.com/in/sadhana-kumari-0732081b8" target="_blank" rel="noopener noreferrer">linkedin.com/in/sadhana-kumari</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <div class="contact-item-label">Location</div>
+                            <div class="contact-item-value">Noida, Uttar Pradesh, India</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll">
+                    <form class="contact-form" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Hiring Inquiry">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell me about your hiring needs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i>&nbsp; Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-social">
+            <a href="https://www.linkedin.com/in/sadhana-kumari-0732081b8" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:krisadhana10@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="tel:+919650126389" aria-label="Phone">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Sadhana Kumari. All rights reserved.</p>
+    </footer>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+            backToTop.classList.toggle('visible', window.scrollY > 600);
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Back to top
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate skill bars
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Contact form (basic handler — replace with Formspree or your backend)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            const action = this.getAttribute('action');
+            if (action.includes('your-form-id')) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const subject = formData.get('subject') || 'No subject';
+                const message = formData.get('message');
+                const mailtoLink = 'mailto:krisadhana10@gmail.com' +
+                    '?subject=' + encodeURIComponent(subject + ' — from ' + name) +
+                    '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message);
+                window.location.href = mailtoLink;
+            }
+        });
+    </script>
+</body>
+</html>
